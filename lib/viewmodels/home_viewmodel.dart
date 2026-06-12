@@ -7,7 +7,7 @@ class HomeViewModel extends GetxController {
 
   /// Static stats shown on Hero page
   final List<Map<String, dynamic>> stats = [
-    {'num': '3+',   'label': 'Projects Built'},
+    {'num': '4+',   'label': 'Projects Built'},
     {'num': '2+',   'label': 'Years Experience'},
     {'num': '100%', 'label': 'Passion'},
   ];

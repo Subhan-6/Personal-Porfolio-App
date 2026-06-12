@@ -12,7 +12,7 @@ class ContactViewModel extends GetxController {
   /// Contact link data shown in ContactScreen & Hero page
   /// icon codepoints map to MaterialIcons
   final List<Map<String, dynamic>> contactLinks = [
-    {'icon': 0xe22a, 'label': AppStrings.email,   'url': 'mailto:${AppStrings.email}'},
+    {'icon': 0xe22a, 'label': 'Email',   'url': 'mailto:${AppStrings.email}'},
     {'icon': 0xe943, 'label': 'GitHub Profile',   'url': AppStrings.github},
     {'icon': 0xe7ef, 'label': 'LinkedIn Profile', 'url': AppStrings.linkedin},
     {'icon': 0xe0b7, 'label': 'WhatsApp',         'url': AppStrings.whatsapp},
