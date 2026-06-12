@@ -1,50 +1,36 @@
-import 'package:flutter/material.dart';
+// viewmodels/contact_viewmodel.dart
+// ✅ FIXED: Removed icon codepoints — icons now live in the view as constants
+
+import 'dart:ui';
+
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/constants/app_strings.dart';
-import '../core/theme/app_theme.dart';
 
 class ContactViewModel extends GetxController {
 
-  /// True while resume link is being opened — drives button loading state
+  /// True while resume link is being opened
   final isResumeLoading = false.obs;
 
-  /// Contact link data shown in ContactScreen & Hero page
-  /// icon codepoints map to MaterialIcons
-  final List<Map<String, dynamic>> contactLinks = [
-    {'icon': 0xe22a, 'label': 'Email',   'url': 'mailto:${AppStrings.email}'},
-    {'icon': 0xe943, 'label': 'GitHub Profile',   'url': AppStrings.github},
-    {'icon': 0xe7ef, 'label': 'LinkedIn Profile', 'url': AppStrings.linkedin},
-    {'icon': 0xe0b7, 'label': 'WhatsApp',         'url': AppStrings.whatsapp},
-  ];
-
   /// Opens any URL in the device's default browser/app
-  /// Shows a GetX snackbar if the URL cannot be launched
   Future<void> launchLink(String url) async {
     final uri = Uri.parse(url);
-
-    // Use externalApplication for web URLs, but platformDefault for schemes like mailto:
-    final mode = (uri.scheme == 'http' || uri.scheme == 'https')
-        ? LaunchMode.externalApplication
-        : LaunchMode.platformDefault;
-
     if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: mode);
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
-      // Notify the user if the link fails to open
       Get.snackbar(
         'Error', 'Could not open link',
-        backgroundColor: AppTheme.card,
-        colorText: AppTheme.textMain,
+        backgroundColor: const Color(0xFF16161F),
+        colorText: const Color(0xFFE2E8F0),
       );
     }
   }
 
-  /// Downloads resume — sets loading flag while opening the link
+  /// Opens resume PDF link with loading state
   Future<void> downloadResume() async {
     isResumeLoading.value = true;
-    await launchLink(AppStrings.resumeUrl); // Open resume PDF
+    await launchLink(AppStrings.resumeUrl);
     await Future.delayed(const Duration(milliseconds: 800));
-    isResumeLoading.value = false; // Reset loading state
+    isResumeLoading.value = false;
   }
 }

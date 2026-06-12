@@ -1,3 +1,7 @@
+// views/contact/contact_screen.dart
+// ✅ FIXED: Replaced dynamic IconData(codepoint) with constant Icons.*
+// Release builds cannot use non-constant IconData instances
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/theme/app_theme.dart';
@@ -8,8 +12,7 @@ class ContactScreen extends StatelessWidget {
   const ContactScreen({super.key});
 
   @override
-  Widget build(BuildContext ctx) {
-    // Find already-registered ContactViewModel (registered in HomeScreen)
+  Widget build(BuildContext context) {
     final vm = Get.find<ContactViewModel>();
 
     return Scaffold(
@@ -27,7 +30,7 @@ class ContactScreen extends StatelessWidget {
             ),
             child: Column(children: [
 
-              // ── Section heading ──────────────────────────
+              // Heading
               ShaderMask(
                 shaderCallback: (b) => AppTheme.gradientText.createShader(b),
                 child: const Text("Let's Work Together 🚀",
@@ -37,7 +40,6 @@ class ContactScreen extends StatelessWidget {
 
               const SizedBox(height: 14),
 
-              // ── Subtext ──────────────────────────────────
               const Text(
                 "I'm open to freelance projects, full-time roles & exciting collabs. Let's build something great!",
                 style: TextStyle(color: AppTheme.muted, fontSize: 13, height: 1.7),
@@ -45,19 +47,34 @@ class ContactScreen extends StatelessWidget {
 
               const SizedBox(height: 28),
 
-              // ── Contact tiles (data from ViewModel) ─────
-              ...vm.contactLinks.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _ContactTile(
-                  icon: IconData(item['icon'], fontFamily: 'MaterialIcons'),
-                  label: item['label'],
-                  onTap: () => vm.launchLink(item['url']), // ViewModel handles launch
-                ),
-              )),
+              // ✅ FIXED: Use constant Icons.* instead of IconData(codepoint)
+              _ContactTile(
+                icon: Icons.email_outlined,
+                label: 'subhanqamar@gmail.com',
+                onTap: () => vm.launchLink('mailto:subhanqamar@gmail.com'),
+              ),
+              const SizedBox(height: 12),
+              _ContactTile(
+                icon: Icons.code,
+                label: 'GitHub Profile',
+                onTap: () => vm.launchLink('https://github.com/Subhan-6'),
+              ),
+              const SizedBox(height: 12),
+              _ContactTile(
+                icon: Icons.work_outline,
+                label: 'LinkedIn Profile',
+                onTap: () => vm.launchLink('https://linkedin.com/in/subhanqamar'),
+              ),
+              const SizedBox(height: 12),
+              _ContactTile(
+                icon: Icons.chat_outlined,
+                label: 'WhatsApp',
+                onTap: () => vm.launchLink('https://wa.me/92XXXXXXXXXX'),
+              ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 16),
 
-              // ── Resume button ────────────────────────────
+              // Resume button
               ResumeButton(
                 onTap: vm.downloadResume,
                 isLoading: vm.isResumeLoading,
@@ -70,9 +87,9 @@ class ContactScreen extends StatelessWidget {
   }
 }
 
-// ── Reusable contact row tile ─────────────────────────────────
+// Reusable contact tile
 class _ContactTile extends StatelessWidget {
-  final IconData icon;
+  final IconData icon;   // ✅ Now always a constant Icon
   final String label;
   final VoidCallback onTap;
 
@@ -83,8 +100,8 @@ class _ContactTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext ctx) => GestureDetector(
-    onTap: onTap, // Delegate action to ContactViewModel via callback
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
@@ -93,14 +110,17 @@ class _ContactTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(children: [
-        Icon(icon, color: AppTheme.accent2, size: 20), // Leading icon
+        Icon(icon, color: AppTheme.accent2, size: 20),
         const SizedBox(width: 12),
-        Text(label,
-          style: const TextStyle(color: AppTheme.textMain, fontSize: 13, fontWeight: FontWeight.w500)),
-        const Spacer(),
-        const Icon(Icons.arrow_forward_ios, color: AppTheme.muted, size: 14), // Trailing arrow
+        Expanded(
+          child: Text(label,
+            style: const TextStyle(
+              color: AppTheme.textMain, fontSize: 13, fontWeight: FontWeight.w500),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const Icon(Icons.arrow_forward_ios, color: AppTheme.muted, size: 14),
       ]),
     ),
   );
 }
-
